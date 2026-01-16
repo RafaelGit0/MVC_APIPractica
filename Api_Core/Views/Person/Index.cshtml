@@ -1,0 +1,94 @@
+﻿@model List<Person>
+
+<a asp-action="Create" class="btn btn-primary mb-2">Nuevo</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th style="width:180px">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Age</td>
+                <td>
+                    <!-- ✏️ EDIT -->
+                    <a asp-action="Edit"
+                       asp-route-id="@p.Id"
+                       class="btn btn-sm btn-warning">
+                        Editar
+                    </a>
+
+                    <!-- 🗑️ DELETE -->
+                    <form asp-action="Delete"
+                          method="post"
+                          class="d-inline delete-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@p.Id" />
+
+                        <button type="submit"
+                                class="btn btn-sm btn-danger btn-delete">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        // CONFIRM DELETE
+        document.querySelectorAll('.delete-form').forEach(form => {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: 'Este registro será eliminado definitivamente',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+
+        // SUCCESS MESSAGE
+        @if (TempData["Success"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Éxito',
+                    text: '@TempData["Success"]'
+                });
+                </text>
+        }
+
+        // ERROR MESSAGE
+        @if (TempData["Error"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '@TempData["Error"]'
+                });
+                </text>
+        }
+    </script>
+}
+

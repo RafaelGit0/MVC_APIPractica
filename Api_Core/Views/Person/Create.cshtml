@@ -1,0 +1,15 @@
+﻿@model Person
+
+<form asp-action="Create" method="post">
+    <div class="mb-2">
+        <label>Nombre</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Edad</label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+</form>

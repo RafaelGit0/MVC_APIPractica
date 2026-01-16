@@ -1,0 +1,17 @@
+﻿@model Person
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-2">
+        <label>Nombre</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Edad</label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Actualizar</button>
+</form>
