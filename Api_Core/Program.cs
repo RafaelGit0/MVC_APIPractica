@@ -17,7 +17,7 @@ builder.Services.AddTransient<RefreshTokenHandler>();
 
 builder.Services.AddHttpClient("ApiPerson", client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7188/");
+    client.BaseAddress = new Uri("https://localhost:xxxx/");
 })
 .AddHttpMessageHandler<JwtTokenHandler>()
 .AddHttpMessageHandler<RefreshTokenHandler>();
